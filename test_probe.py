@@ -5,7 +5,7 @@ import time
 import urllib.request
 import urllib.error
 
-base = os.getenv('TEST_URL', 'http://127.0.0.1:8090')
+base = os.getenv('TEST_URL', 'http://127.0.0.1:8080')
 def call(path, method='GET'):
     try:
         with urllib.request.urlopen(urllib.request.Request(base+path, method=method), timeout=3) as r:
