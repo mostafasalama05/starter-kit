@@ -5,7 +5,7 @@ import time
 import urllib.request
 import urllib.error
 
-base = os.getenv('TEST_URL', 'http://127.0.0.1:8080')
+base = os.getenv('TEST_URL', 'http://127.0.0.1:8090')
 def call(path, method='GET'):
     try:
         with urllib.request.urlopen(urllib.request.Request(base+path, method=method), timeout=3) as r:
@@ -17,8 +17,8 @@ for attempt in range(40):
     try:
         status, data = call('/health')
         break
-    except urllib.error.URLError:
-        time.sleep(.25)
+     except (urllib.error.URLError, ConnectionError):
+            time.sleep(.25)
 else:
     raise SystemExit('FAIL: service did not start')
 assert status == 200, 'FAIL: process health'
